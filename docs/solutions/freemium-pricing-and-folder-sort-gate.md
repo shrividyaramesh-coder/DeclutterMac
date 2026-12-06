@@ -6,6 +6,8 @@ author: Declutter Mac Engineering
 tags: [licensing, freemium, pricing, organizer, vercel]
 ---
 
+> **Superseded (2026-12-06):** Declutter Mac is now free for everyone and the licensing code has been removed. See `free-for-everyone-license-removal.md`.
+
 # Freemium Folder Sort Gate & $3.99 Lifetime Unlock
 
 ## Context & Requirement

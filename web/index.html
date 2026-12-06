@@ -520,182 +520,6 @@
       line-height: 1.5;
     }
 
-    /* Modal Checkout */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-card {
-      background: #141923;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 480px;
-      padding: 32px;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      animation: modalFadeIn 0.25s ease-out;
-    }
-
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .modal-close:hover {
-      color: var(--text);
-    }
-
-    .modal-header {
-      margin-bottom: 24px;
-      text-align: center;
-    }
-
-    .modal-header h3 {
-      font-size: 1.45rem;
-      margin-bottom: 6px;
-    }
-
-    .modal-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #CAD2DC;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 12px 14px;
-      background: #0B0E14;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      color: #fff;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .form-group input:focus {
-      border-color: var(--primary);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .order-summary {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .btn-submit-pay {
-      width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, #0A84FF 0%, #0066CC 100%);
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.1rem;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      box-shadow: 0 4px 16px var(--primary-glow);
-      transition: all 0.2s;
-    }
-
-    .btn-submit-pay:hover {
-      background: linear-gradient(135deg, #2A93FF 0%, #0A84FF 100%);
-      transform: translateY(-1px);
-    }
-
-    /* Success State inside Modal */
-    .success-view {
-      display: none;
-      text-align: center;
-    }
-
-    .success-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: rgba(48, 209, 88, 0.15);
-      color: var(--success);
-      font-size: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px;
-    }
-
-    .license-code-box {
-      background: #0B0E14;
-      border: 1px dashed rgba(48, 209, 88, 0.4);
-      border-radius: 10px;
-      padding: 14px;
-      margin: 20px 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1.15rem;
-      color: #7EE787;
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .btn-copy-license {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
     /* Footer */
     footer {
       border-top: 1px solid var(--card-border);
@@ -730,10 +554,10 @@
       </a>
       <ul class="nav-links">
         <li><a href="#features">What it cleans</a></li>
-        <li><a href="#pricing">Pricing ($3.99)</a></li>
+        <li><a href="#pricing">Free for everyone</a></li>
         <li><a href="#safety">Safety Invariants</a></li>
         <li><a href="#install">Install Guide</a></li>
-        <li><button onclick="openCheckout()" class="btn-nav-buy">Buy Lifetime ($3.99)</button></li>
+        <li><a href="DeclutterMac.dmg" download class="btn-nav-buy">Download Free</a></li>
       </ul>
     </div>
   </header>
@@ -743,13 +567,13 @@
     <section class="hero">
       <div class="hero-badge">
         <span class="pulse"></span>
-        <span>2 Folders Free • Then $3.99 for Lifetime Access</span>
+        <span>Now 100% Free • Every Feature, No Limits</span>
       </div>
       <br>
       <img src="app-icon.png" alt="Declutter Mac" class="app-icon-large">
       <h1>A Mac cleaner that doesn't feel like malware.</h1>
       <p class="hero-subtitle">
-        Sort your first 2 messy folders completely free. See how clean your Mac gets, then unlock lifetime unlimited folder organization, disk cleanup, and duplicate removal for just $3.99.
+        Unlimited folder organization, disk cleanup, and duplicate removal. Free for everyone, with no trial, no account, and no license key.
       </p>
 
       <div class="download-group">
@@ -759,29 +583,28 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          Download Free (Sort 2 Folders)
+          Download Free
         </a>
-
-        <button onclick="openCheckout()" class="btn-buy-primary" style="background: linear-gradient(135deg, #0A84FF 0%, #0066CC 100%);">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-            <line x1="1" y1="10" x2="23" y2="10"></line>
-          </svg>
-          Buy Lifetime Pass — $3.99
-        </button>
       </div>
 
       <div class="meta-spec">
-        <span>✓ 2 folder sorts 100% free</span>
+        <span>✓ Free for everyone</span>
         <span>•</span>
-        <span>$3.99 one-time lifetime unlock</span>
+        <span>No trial, no license key</span>
         <span>•</span>
         <span>Universal (Apple Silicon & Intel)</span>
       </div>
+      <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
+        macOS says it can't verify the app? <a href="#first-open" style="color: var(--text-muted); text-decoration: underline;">Here's how to open it</a>.
+      </p>
 
       <!-- What's New -->
       <div style="max-width: 580px; margin: 24px auto 0; background: rgba(48, 209, 88, 0.08); border: 1px solid rgba(48, 209, 88, 0.3); border-radius: 12px; padding: 14px 18px; text-align: left; font-size: 0.9rem; line-height: 1.55;">
-        <strong style="color: #30D158;">New in version 1.1</strong>
+        <strong style="color: #30D158;">New in version 1.2</strong>
+        <ul style="margin: 6px 0 0; padding-left: 18px; color: #CAD2DC;">
+          <li><strong>Declutter Mac is now completely free.</strong> No sort limit, no trial, and no license key. Every feature works for everyone.</li>
+        </ul>
+        <strong style="color: #30D158; display: block; margin-top: 10px;">Version 1.1</strong>
         <ul style="margin: 6px 0 0; padding-left: 18px; color: #CAD2DC;">
           <li><strong>Keeps your Desktop and Downloads tidy on its own.</strong> New files wait in a Recents folder, then get sorted into topic folders like Tax Documents or Travel by on-device AI. Only file names are read, and nothing leaves your Mac. (AI topics need macOS 26 with Apple Intelligence; other Macs sort by file type.)</li>
           <li>Put anything in the “Keep As Is” folder and it's never touched. Every change can be undone.</li>
@@ -803,30 +626,30 @@
     <!-- Pricing Card Spotlight -->
     <section class="pricing-section" id="pricing">
       <div class="pricing-card">
-        <div class="pricing-pill">First 2 Folders Free • Then $3.99 Once</div>
-        <h2>Sort 2 folders free. Then $3.99 forever.</h2>
+        <div class="pricing-pill">Free for Everyone</div>
+        <h2>Every feature. Free. Forever.</h2>
         <p class="pricing-pitch">
-          Try Declutter Mac on your messiest folders first. When you're ready for unlimited sorting, background schedules, and deep storage cleaning, unlock lifetime access for a single $3.99 payment.
+          Declutter Mac is now free for everyone. Unlimited sorting, background schedules, and deep storage cleaning are all included, with nothing to buy or unlock.
         </p>
 
         <div class="price-tag">
           <span class="price-currency">$</span>
-          <span class="price-amount">3.99</span>
-          <span class="price-cadence">one-time</span>
+          <span class="price-amount">0</span>
+          <span class="price-cadence">free forever</span>
         </div>
 
         <ul class="pricing-bullets">
           <li>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <strong>2 folder sorts 100% free</strong> to test on your own Mac with full undo
+            <strong>Unlimited folder sorting</strong> with full undo
           </li>
           <li>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <strong>Unlimited folder sorting</strong> across all your personal Macs after $3.99 unlock
+            <strong>Use it on all your Macs</strong> with no account or sign-in
           </li>
           <li>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <strong>Instant Lifetime License Key</strong> provided right after checkout
+            <strong>No license key</strong>: download and start cleaning
           </li>
           <li>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -834,18 +657,17 @@
           </li>
           <li>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <strong>Zero recurring subscriptions:</strong> Pay $3.99 once, own forever
+            <strong>No subscriptions, no trial, no paywall</strong>
           </li>
         </ul>
 
-        <button onclick="openCheckout()" class="btn-buy-primary" style="width: 100%; max-width: 420px; justify-content: center; margin: 0 auto; background: linear-gradient(135deg, #0A84FF 0%, #0066CC 100%);">
-          Buy Lifetime Pass — $3.99
-        </button>
-        <a href="DeclutterMac.dmg" download style="display: block; margin-top: 12px; color: var(--text-muted); font-size: 0.9rem; text-decoration: underline;">Or download free version with 2 folder sorts</a>
+        <a href="DeclutterMac.dmg" download class="btn-buy-primary" style="width: 100%; max-width: 420px; justify-content: center; margin: 0 auto; background: linear-gradient(135deg, #30D158 0%, #15803D 100%);">
+          Download Free
+        </a>
 
         <div class="compare-box">
           <span class="compare-item-bad">✕ Typical cleaner: $39.99/year recurring subscription</span>
-          <span class="compare-item-good">✓ Declutter Mac: 2 folders free, then $3.99 once forever.</span>
+          <span class="compare-item-good">✓ Declutter Mac: free for everyone.</span>
         </div>
       </div>
     </section>
@@ -915,7 +737,7 @@
     <!-- Installation Steps -->
     <section class="section-title" id="install">
       <h2>How to install and run Declutter Mac</h2>
-      <p>Three quick steps to get running on your Mac.</p>
+      <p>Four quick steps to get running on your Mac.</p>
     </section>
 
     <div class="install-section">
@@ -927,37 +749,38 @@
         </div>
       </div>
 
-      <div class="step-card">
+      <div class="step-card" id="first-open">
         <div class="step-num">2</div>
         <div class="step-content">
-          <h4>Grant Full Disk Access</h4>
-          <p>On first launch, follow the prompt to check Full Disk Access in macOS System Settings. This allows Declutter Mac to scan cache folders and calculate accurate folder sizes.</p>
+          <h4>Open it the first time</h4>
+          <p>The first time you open Declutter Mac, macOS may say it can't verify the app is free of malware. That's because it isn't from the App Store yet, not because anything is wrong. To open it:</p>
+          <ol style="margin: 8px 0 0; padding-left: 20px; line-height: 1.6;">
+            <li>Open the app once and click <strong>Done</strong> on the warning.</li>
+            <li>Go to <strong>System Settings &rarr; Privacy &amp; Security</strong> and scroll down.</li>
+            <li>Next to “DeclutterMac was blocked”, click <strong>Open Anyway</strong> and confirm with your password.</li>
+          </ol>
+          <p style="margin-top: 8px;">You only need to do this once. Installing with the Terminal command above skips this step.</p>
         </div>
       </div>
 
       <div class="step-card">
         <div class="step-num">3</div>
         <div class="step-content">
-          <h4>Enter Your Lifetime Key</h4>
-          <p>Paste your $3.99 lifetime license key into <strong>Settings &rarr; License & Edition</strong> or the Folder Organizer unlock prompt to unlock unlimited cleaning forever across all your Macs.</p>
+          <h4>Grant Full Disk Access</h4>
+          <p>On first launch, follow the prompt to check Full Disk Access in macOS System Settings. This allows Declutter Mac to scan cache folders and calculate accurate folder sizes.</p>
         </div>
       </div>
+
     </div>
   </main>
 
   <!-- Footer -->
   <footer>
     <p><strong>Declutter Mac</strong> — Storage Cleaner & Folder Organizer for macOS.</p>
-    <p style="margin-top: 6px; font-size: 0.82rem; color: #6E7681;">$3.99 one-time purchase. No recurring subscriptions. All deletions move to macOS Trash.</p>
+    <p style="margin-top: 6px; font-size: 0.82rem; color: #6E7681;">Free for everyone. No subscriptions. All deletions move to macOS Trash.</p>
   </footer>
 
   <script>
-    const DODO_CHECKOUT_URL = "https://checkout.dodopayments.com/buy/pdt_0NqhWbYx5j9eAeiJOrA7V?quantity=1";
-
-    function openCheckout() {
-      window.open(DODO_CHECKOUT_URL, '_blank');
-    }
-
     function copyInstallCmd() {
       const cmd = "curl -fsSL https://decluttermac.com/install.sh | bash";
       navigator.clipboard.writeText(cmd).then(() => {

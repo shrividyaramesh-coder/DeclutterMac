@@ -55,10 +55,7 @@ public enum LocalizedStrings {
             
             "agent.placeholder": "e.g., 'Delete screenshots older than 30 days' or 'Sort Downloads'",
             "agent.dry_run_title": "Dry Run Preview (No files changed)",
-            "agent.offline_badge": "Offline Heuristic Engine Active",
-            
-            "trial.days_remaining": "%d days remaining in trial",
-            "trial.free_allowance": "Free Allowance: %@ of 2 GB used"
+            "agent.offline_badge": "Offline Heuristic Engine Active"
         ],
         .fr: [
             "app.name": "Declutter Mac",
@@ -103,9 +100,7 @@ public enum LocalizedStrings {
             "permission.open_settings": "Ouvrir les Réglages Système",
             "agent.placeholder": "ex. 'Supprimer les captures de plus de 30 jours'",
             "agent.dry_run_title": "Aperçu de simulation (Aucun fichier modifié)",
-            "agent.offline_badge": "Moteur heuristique hors-ligne actif",
-            "trial.days_remaining": "%d jours d'essai restants",
-            "trial.free_allowance": "Quota gratuit : %@ sur 2 Go utilisés"
+            "agent.offline_badge": "Moteur heuristique hors-ligne actif"
         ],
         .de: [
             "app.name": "Declutter Mac",
@@ -150,9 +145,7 @@ public enum LocalizedStrings {
             "permission.open_settings": "Systemeinstellungen öffnen",
             "agent.placeholder": "z.B. 'Screenshots älter als 30 Tage löschen'",
             "agent.dry_run_title": "Testlauf-Vorschau (Keine Änderungen vorgenommen)",
-            "agent.offline_badge": "Offline-Heuristik aktiv",
-            "trial.days_remaining": "Noch %d Tage Testphase",
-            "trial.free_allowance": "Kostenloses Kontingent: %@ von 2 GB belegt"
+            "agent.offline_badge": "Offline-Heuristik aktiv"
         ],
         .ja: [
             "app.name": "Declutter Mac",
@@ -197,9 +190,7 @@ public enum LocalizedStrings {
             "permission.open_settings": "システム設定を開く",
             "agent.placeholder": "例: 「30日以上前のスクリーンショットを削除」",
             "agent.dry_run_title": "テストプレビュー (ファイル変更なし)",
-            "agent.offline_badge": "オフライン解析エンジン稼働中",
-            "trial.days_remaining": "試用期間の残り: %d日",
-            "trial.free_allowance": "無料枠: 2 GB中 %@ 使用済み"
+            "agent.offline_badge": "オフライン解析エンジン稼働中"
         ],
         .ko: [
             "app.name": "Declutter Mac",
@@ -244,9 +235,7 @@ public enum LocalizedStrings {
             "permission.open_settings": "시스템 설정 열기",
             "agent.placeholder": "예: '한 달 이상 된 스크린샷 정리'",
             "agent.dry_run_title": "사전 시뮬레이션 (파일 변경 없음)",
-            "agent.offline_badge": "오프라인 휴리스틱 엔진 작동 중",
-            "trial.days_remaining": "체험 기간 %d일 남음",
-            "trial.free_allowance": "무료 제공량: 2 GB 중 %@ 사용됨"
+            "agent.offline_badge": "오프라인 휴리스틱 엔진 작동 중"
         ],
         .zhHans: [
             "app.name": "Declutter Mac",
@@ -291,9 +280,7 @@ public enum LocalizedStrings {
             "permission.open_settings": "打开系统设置",
             "agent.placeholder": "例如：“删除超过30天的截图”或“整理下载文件夹”",
             "agent.dry_run_title": "预演预览（未修改任何文件）",
-            "agent.offline_badge": "离线启发式引擎已启用",
-            "trial.days_remaining": "试用期剩余 %d 天",
-            "trial.free_allowance": "免费额度：已使用 %@ / 2 GB"
+            "agent.offline_badge": "离线启发式引擎已启用"
         ],
         .zhHant: [
             "app.name": "Declutter Mac",
@@ -338,9 +325,7 @@ public enum LocalizedStrings {
             "permission.open_settings": "打開系統設定",
             "agent.placeholder": "例如：「刪除超過30天的截圖」",
             "agent.dry_run_title": "預演預覽（未修改任何檔案）",
-            "agent.offline_badge": "離線啟發式引擎已啟用",
-            "trial.days_remaining": "試用期剩餘 %d 天",
-            "trial.free_allowance": "免費配額：已使用 %@ / 2 GB"
+            "agent.offline_badge": "離線啟發式引擎已啟用"
         ],
         .es: [
             "app.name": "Declutter Mac",
@@ -385,9 +370,7 @@ public enum LocalizedStrings {
             "permission.open_settings": "Abrir Ajustes del Sistema",
             "agent.placeholder": "ej. 'Eliminar capturas de más de 30 días'",
             "agent.dry_run_title": "Vista previa de simulación (Sin cambios)",
-            "agent.offline_badge": "Motor heurístico local activo",
-            "trial.days_remaining": "%d días restantes de prueba",
-            "trial.free_allowance": "Cupo gratuito: %@ de 2 GB usado"
+            "agent.offline_badge": "Motor heurístico local activo"
         ]
     ]
 

@@ -14,7 +14,6 @@ final class AutoOrganizeController: ObservableObject {
     @Published private(set) var settings = AutoOrganizeSettings()
     @Published private(set) var isRunning = false
     @Published private(set) var statusMessage: String?
-    @Published private(set) var isAllowedByLicense = true
     @Published private(set) var launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
     let isAIAvailable = TopicCategorizerFactory.isOnDeviceModelAvailable
 
@@ -49,12 +48,6 @@ final class AutoOrganizeController: ObservableObject {
 
     func runNow() async {
         guard !isRunning else { return }
-        let status = await LocalLicenseProvider.shared.currentStatus()
-        isAllowedByLicense = AutoOrganizeSettingsStore.isAllowed(by: status)
-        guard isAllowedByLicense else {
-            statusMessage = "Auto-organize is paused. Unlock the lifetime license to keep your folders tidy automatically."
-            return
-        }
         isRunning = true
         let current = settings
         let result = await AutoOrganizer.shared.run(

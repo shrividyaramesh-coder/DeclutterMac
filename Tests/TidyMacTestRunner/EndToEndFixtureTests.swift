@@ -162,48 +162,5 @@ func runEndToEndFixtureTests() async {
     
     let restoredCacheData = try? Data(contentsOf: cacheFile)
     expectEqual(restoredCacheData?.count, 50_000, "Restored cache file matches original byte count exactly")
-    
-    // 6. Licensing & Allowance Verification
-    let licenseProvider = makeTestLicenseProvider(StubLicenseVerifier(validKeys: ["TM-2026-LIFETIME-PRO", "DM-LIFETIME-399-E2E"]))
-    await licenseProvider.reset()
-    let initialStatus = await licenseProvider.currentStatus()
-    expect(initialStatus.isUnlimited, "Initial 15-day trial grants full access")
-    
-    // Record cleaned bytes
-    await licenseProvider.recordCleanedBytes(150_000)
-    
-    // Test lifetime unlock
-    let unlocked = await licenseProvider.unlockLifetime(key: "TM-2026-LIFETIME-PRO")
-    expect(unlocked, "Successfully unlocked lifetime license")
-    let unlockedStatus = await licenseProvider.currentStatus()
-    expectEqual(unlockedStatus, .unlocked(licenseKey: "TM-2026-LIFETIME-PRO"), "License status reflects unlocked lifetime state")
-    
-    // 7. Folder Sorting Allowance Verification (2 Free, Then Paywall, Then $3.99 Lifetime Unlock)
-    await licenseProvider.reset()
-    let initialCanSort = await licenseProvider.canSortFolder()
-    expect(initialCanSort, "New user starts with folder sorting authorization")
-    expectEqual(await licenseProvider.folderSortsCount(), 0, "Initial folder sorts count is 0")
-    
-    // Perform sort 1
-    await licenseProvider.recordFolderSort()
-    expectEqual(await licenseProvider.folderSortsCount(), 1, "First folder sort recorded")
-    expect(await licenseProvider.canSortFolder(), "User can sort second folder")
-    
-    // Perform sort 2
-    await licenseProvider.recordFolderSort()
-    expectEqual(await licenseProvider.folderSortsCount(), 2, "Second folder sort recorded")
-    let canSortAfterTwo = await licenseProvider.canSortFolder()
-    expect(!canSortAfterTwo, "User blocked after sorting 2 free folders")
-    
-    // Unlock lifetime pass ($3.99)
-    let unlockedSort = await licenseProvider.unlockLifetime(key: "DM-LIFETIME-399-E2E")
-    expect(unlockedSort, "$3.99 Lifetime key accepted")
-    expect(await licenseProvider.canSortFolder(), "User can sort unlimited folders after lifetime unlock")
-    
-    // Perform sort 3
-    await licenseProvider.recordFolderSort()
-    expectEqual(await licenseProvider.folderSortsCount(), 3, "Third folder sort recorded")
-    expect(await licenseProvider.canSortFolder(), "Unlimited sorting continues after unlock")
-    
-    await licenseProvider.reset()
+
 }

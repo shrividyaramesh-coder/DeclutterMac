@@ -70,13 +70,4 @@ public actor AutoOrganizeSettingsStore {
             defaults.set(data, forKey: storageKey)
         }
     }
-
-    /// Auto-organizing is included with the trial and the lifetime license.
-    public static func isAllowed(by status: LicenseStatus) -> Bool {
-        switch status {
-        case .unlocked: return true
-        case .trial(let daysRemaining): return daysRemaining > 0
-        case .freeTier: return false
-        }
-    }
 }
