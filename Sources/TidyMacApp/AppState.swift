@@ -55,8 +55,6 @@ public final class AppState: ObservableObject {
     @Published public var storageSummary: StorageSummary = StorageSummary()
     @Published public var scannedItems: [FileItem] = []
     @Published public var hasFullDiskAccess: Bool = false
-    @Published public var freeAllowanceUsed: Int64 = 0
-    @Published public var trialDaysRemaining: Int = 15
 
     public init() {}
 }

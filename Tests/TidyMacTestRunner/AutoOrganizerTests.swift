@@ -108,7 +108,7 @@ func runAutoOrganizerTests() async {
     expectEqual(parsed, ["a.pdf": "Travel"], "Parser keeps only asked-for items with usable folder names")
     expectEqual(TopicResponseParser.parse("Sorry, I can't help.", allowedNames: ["a.pdf"]), [:], "Non-JSON replies are ignored")
 
-    // 6. Settings persist, clamp the wait period, and follow the license
+    // 6. Settings persist and clamp the wait period
     let suite = "TidyMacAutoOrganizeSettings_\(UUID().uuidString)"
     let store = AutoOrganizeSettingsStore(defaults: UserDefaults(suiteName: suite)!)
     expect(!(await store.get().isEnabled), "Auto-organize starts off")
@@ -121,9 +121,6 @@ func runAutoOrganizerTests() async {
     expect(await reloaded.get().isEnabled, "Enabled setting persists")
     expectEqual(await reloaded.get().recentsDays, AutoOrganizeSettings.recentsDayRange.upperBound, "Wait period is clamped")
     UserDefaults.standard.removePersistentDomain(forName: suite)
-    expect(AutoOrganizeSettingsStore.isAllowed(by: .trial(daysRemaining: 5)), "Allowed during the trial")
-    expect(AutoOrganizeSettingsStore.isAllowed(by: .unlocked(licenseKey: "k")), "Allowed with a lifetime license")
-    expect(!AutoOrganizeSettingsStore.isAllowed(by: .freeTier(bytesCleaned: 0, allowanceBytes: 1)), "Paused on the free tier")
 
     // 7. The real on-device model, when this Mac has it
     if let model = TopicCategorizerFactory.onDevice() {

@@ -172,31 +172,6 @@ func runComprehensiveEdgeCaseTests() async {
     )
     
     // =========================================================================
-    // WORK CASE 6: Free Allowance & Lifetime Unlock Transitions
-    // =========================================================================
-    let license = makeTestLicenseProvider(StubLicenseVerifier(validKeys: ["TM-2026-PRO-LIFETIME"]))
-    
-    // Record free clean of 1.5 GB
-    await license.recordCleanedBytes(1_500_000_000)
-    let statusAfterClean = await license.currentStatus()
-    expect(
-        statusAfterClean.isUnlimited,
-        "Active trial or available allowance grants cleaning authorization"
-    )
-    
-    // Unlock lifetime license
-    let unlocked = await license.unlockLifetime(key: "TM-2026-PRO-LIFETIME")
-    expect(unlocked, "Unlock lifetime license must succeed with valid key format")
-    
-    let finalStatus = await license.currentStatus()
-    expectEqual(
-        finalStatus,
-        LicenseStatus.unlocked(licenseKey: "TM-2026-PRO-LIFETIME"),
-        "Lifetime unlocked status must be active and unlimited"
-    )
-    expect(finalStatus.isUnlimited, "Lifetime unlocked status is unlimited")
-    
-    // =========================================================================
     // WORK CASE 7: Complex Natural Language Query Variations
     // =========================================================================
     let parser = OfflineHeuristicParser()

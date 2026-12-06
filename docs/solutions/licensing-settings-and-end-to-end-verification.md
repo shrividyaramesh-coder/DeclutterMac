@@ -4,6 +4,8 @@ tags: [licensing, trial, settings, privacy, fixture, end-to-end]
 problem_type: architectural_integration
 ---
 
+> **Superseded (2026-12-06):** Declutter Mac is now free for everyone and the licensing code has been removed. See `free-for-everyone-license-removal.md`.
+
 # Licensing, Settings, Privacy Architecture, & End-to-End Fixture Verification
 
 ## Problem Encountered

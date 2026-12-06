@@ -86,9 +86,8 @@ Tidy Mac is engineered with safety-by-design principles:
 - Full in-app language switcher supporting:
   - English (`en`), French (`fr`), German (`de`), Japanese (`ja`), Korean (`ko`), Simplified Chinese (`zh-Hans`), Traditional Chinese (`zh-Hant`), Spanish (`es`).
 
-### 12. Licensing & Free Allowance
-- Unlimited free scanning with a 2 GB free cleaning allowance, followed by a 15-day full-access trial.
-- Decoupled `LicenseProvider` protocol with lifetime purchase unlock.
+### 12. Free for Everyone
+- Every feature is free with no limits: no trial, no license key, no account.
 
 ---
 
@@ -154,7 +153,6 @@ Tidymac/
 │   │   ├── Rules/           # RuleEngine, RuleModel, BuiltInRuleTemplates
 │   │   ├── Scheduling/      # ScheduleCoordinator, LaunchAgentManager, UserNotificationService
 │   │   ├── Storage/         # UndoJournal
-│   │   ├── Licensing/       # LicenseProvider, LocalLicenseProvider
 │   │   ├── Localization/    # LocalizationManager, LocalizedStrings
 │   │   └── Models/          # FileItem, RiskLabel, ScanCategory, StorageSummary, JournalEntry
 │   └── TidyMacApp/

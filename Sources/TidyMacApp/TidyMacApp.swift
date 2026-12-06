@@ -12,10 +12,9 @@ struct TidyMacApp: App {
             let semaphore = DispatchSemaphore(value: 0)
             Task.detached {
                 _ = try? await ScheduleCoordinator.shared.executeScheduledRun()
-                // Also tidy up when the app isn't open, if auto-organize is on and licensed
+                // Also tidy up when the app isn't open, if auto-organize is on
                 let settings = await AutoOrganizeSettingsStore.shared.get()
-                let status = await LocalLicenseProvider.shared.currentStatus()
-                if settings.isEnabled && AutoOrganizeSettingsStore.isAllowed(by: status) {
+                if settings.isEnabled {
                     _ = await AutoOrganizer.shared.run(
                         folders: settings.folderURLs,
                         recentsDays: settings.recentsDays,

@@ -10,14 +10,10 @@ public struct SettingsView: View {
     @State private var selectedAIProvider: AIProvider = .heuristic
     @State private var anthropicKey: String = ""
     @State private var openAIKey: String = ""
-    @State private var licenseStatus: LicenseStatus = .trial(daysRemaining: 15)
-    @State private var unlockKeyInput: String = ""
-    @State private var licenseMessage: String? = nil
     @State private var managedFolders: [URL] = []
     @State private var showMenuBarIcon: Bool = true
     @State private var showOnboardingSheet: Bool = false
     @State private var scheduleSettings: ScheduleSettings = ScheduleSettings()
-    @State private var folderSortsUsed: Int = 0
     
     public init() {}
     
@@ -41,10 +37,7 @@ public struct SettingsView: View {
                 // Section 3: AI Provider & API Keys
                 aiProviderSection
                 
-                // Section 4: Trial & Licensing
-                licensingSection
-                
-                // Section 5: Managed Folders & Permissions
+                // Section 4: Managed Folders & Permissions
                 managedFoldersSection
             }
             .padding(28)
@@ -67,7 +60,7 @@ public struct SettingsView: View {
                 Text(localized("nav.settings"))
                     .font(.title)
                     .fontWeight(.bold)
-                Text("Customize Declutter Mac preferences, AI integrations, and licensing.")
+                Text("Customize Declutter Mac preferences, and AI integrations.")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
@@ -215,7 +208,7 @@ public struct SettingsView: View {
                 if let message = autoOrganize.statusMessage {
                     Text(message)
                         .font(.caption)
-                        .foregroundColor(autoOrganize.isAllowedByLicense ? .secondary : .orange)
+                        .foregroundColor(.secondary)
                 }
             }
             .padding(16)
@@ -395,106 +388,6 @@ public struct SettingsView: View {
         }
     }
     
-    private var licensingSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("License & Edition")
-                .font(.headline)
-            
-            VStack(spacing: 14) {
-                switch licenseStatus {
-                case .unlocked(let key):
-                    HStack(spacing: 12) {
-                        Image(systemName: "checkmark.seal.fill")
-                            .foregroundColor(.green)
-                            .font(.title2)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Declutter Mac — Lifetime License Active")
-                                .font(.body)
-                                .fontWeight(.semibold)
-                            Text("License Key: \(key.prefix(12))... • Unlimited folder sorting & disk cleaning on all your Macs")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Text("Lifetime Unlocked")
-                            .font(.subheadline)
-                            .fontWeight(.bold)
-                            .foregroundColor(.green)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 4)
-                            .background(Color.green.opacity(0.12))
-                            .cornerRadius(6)
-                    }
-                    
-                default:
-                    HStack(spacing: 12) {
-                        Image(systemName: "folder.badge.gearshape")
-                            .foregroundColor(.accentColor)
-                            .font(.title2)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Declutter Mac — Free Tier")
-                                .font(.body)
-                                .fontWeight(.semibold)
-                            Text("First 2 folders free • $3.99 one-time purchase for lifetime unlimited access")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Text("\(min(2, folderSortsUsed)) of 2 Folders Used")
-                            .font(.caption)
-                            .fontWeight(.bold)
-                            .foregroundColor(folderSortsUsed >= 2 ? .orange : .accentColor)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 4)
-                            .background((folderSortsUsed >= 2 ? Color.orange : Color.accentColor).opacity(0.12))
-                            .cornerRadius(6)
-                    }
-                    
-                    Divider()
-                    
-                    HStack(spacing: 12) {
-                        TextField("Enter $3.99 Lifetime License Key", text: $unlockKeyInput)
-                            .textFieldStyle(.roundedBorder)
-                        
-                        Button("Unlock") {
-                            unlockLicense()
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .disabled(unlockKeyInput.trimmingCharacters(in: .whitespaces).isEmpty)
-                    }
-                    
-                    if let msg = licenseMessage {
-                        Text(msg)
-                            .font(.caption)
-                            .foregroundColor(msg.contains("success") ? .green : .red)
-                    }
-                    
-                    HStack(spacing: 12) {
-                        Button("Restore Purchases") {
-                            restoreLicense()
-                        }
-                        .buttonStyle(.bordered)
-                        
-                        Button(action: {
-                            if let url = URL(string: "https://www.decluttermac.com#pricing") {
-                                NSWorkspace.shared.open(url)
-                            }
-                        }) {
-                            HStack(spacing: 6) {
-                                Image(systemName: "cart.fill")
-                                Text("Buy $3.99 Lifetime Pass Online")
-                            }
-                        }
-                        .buttonStyle(.borderedProminent)
-                    }
-                }
-            }
-            .padding(16)
-            .background(Color(NSColor.controlBackgroundColor))
-            .cornerRadius(12)
-        }
-    }
-    
     private var managedFoldersSection: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Authorized Managed Folders")
@@ -528,55 +421,17 @@ public struct SettingsView: View {
     // MARK: - Actions
     
     private func loadData() async {
-        let status = await LocalLicenseProvider.shared.currentStatus()
         let folders = await FileAccessService.shared.getManagedFolderURLs()
         let anthropic = KeychainService.shared.getKey(forAccount: "anthropic_api_key") ?? ""
         let openai = KeychainService.shared.getKey(forAccount: "openai_api_key") ?? ""
         let schedule = await ScheduleCoordinator.shared.getSettings()
-        let sorts = await LocalLicenseProvider.shared.folderSortsCount()
         
         await MainActor.run {
-            self.licenseStatus = status
             self.managedFolders = folders
             self.anthropicKey = anthropic
             self.openAIKey = openai
             self.scheduleSettings = schedule
-            self.folderSortsUsed = sorts
         }
     }
-    
-    private func unlockLicense() {
-        Task {
-            switch await LocalLicenseProvider.shared.activateLifetime(key: unlockKeyInput) {
-            case .success:
-                let status = await LocalLicenseProvider.shared.currentStatus()
-                await MainActor.run {
-                    self.licenseStatus = status
-                    self.licenseMessage = "Lifetime license activated successfully!"
-                    self.unlockKeyInput = ""
-                }
-            case .failure(let error):
-                await MainActor.run {
-                    self.licenseMessage = error.userMessage
-                }
-            }
-        }
-    }
-    
-    private func restoreLicense() {
-        Task {
-            let restored = await LocalLicenseProvider.shared.restorePurchases()
-            if restored {
-                let status = await LocalLicenseProvider.shared.currentStatus()
-                await MainActor.run {
-                    self.licenseStatus = status
-                    self.licenseMessage = "Purchases restored successfully."
-                }
-            } else {
-                await MainActor.run {
-                    self.licenseMessage = "No previous purchases found."
-                }
-            }
-        }
-    }
+
 }
